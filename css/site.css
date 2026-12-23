@@ -1,0 +1,133 @@
+/* Shared by every page: colours, type, header, buttons, focus, and Hailey's watch.
+   Things that belong to one page live in that page's own css file. */
+:root {
+  --night: #2b2a63;
+  --night-deep: #1f1e4d;
+  --dusk: #5a4f9e;
+  --lilac: #b9a5e2;
+  --moon: #ffe9b0;
+  --mist: #9fd8dc;
+  --cloud: #f4effc;
+  --watch: #ff7fb0;            /* Hailey's watch and nothing else */
+
+  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --body: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  --step-0: clamp(1.1875rem, 1.1rem + .35vw, 1.4375rem);   /* reading size */
+  --step-1: clamp(1.375rem, 1.2rem + .7vw, 1.875rem);
+  --step-2: clamp(1.875rem, 1.45rem + 1.7vw, 3rem);
+  --step-3: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  --edge: clamp(1rem, 3.4vw, 3.5rem);
+  --leading: 1.65;
+}
+:root:lang(zh) {
+  --display: "Yuanti SC", "YouYuan", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --body: "Yuanti SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --leading: 1.85;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cloud);
+  font: 400 var(--step-0)/var(--leading) var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+:root:lang(zh) :is(h1, h2, h3) { line-height: 1.3; }
+p { text-wrap: pretty; }
+img, video { display: block; max-width: 100%; }
+a { color: var(--moon); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--moon);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px var(--night);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- top menu (filled in by site.js) ---------- */
+#site-header {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .25rem clamp(.5rem, 2vw, 1.75rem);
+  min-height: 4.25rem;
+  padding: .5rem var(--edge);
+  font-size: 1.0625rem; line-height: 1.2;
+}
+#site-header a, #site-header button {
+  display: inline-flex; align-items: center;
+  min-height: 2.75rem; padding: 0 .85rem;
+  border-radius: 1.375rem;
+  color: var(--cloud); text-decoration: none; white-space: nowrap;
+}
+#site-header .brand {
+  margin-left: -.85rem;
+  color: var(--moon);
+  font: 700 1.5rem/1 var(--display);
+}
+#site-header nav { display: flex; gap: .125rem; }
+#site-header .switches { display: flex; gap: .5rem; margin-left: auto; }
+#site-header button { background: rgb(31 30 77 / .72); border: 1.5px solid var(--lilac); }
+#site-header a[aria-current] { background: var(--cloud); color: var(--night); }
+#site-header :is(nav a:not([aria-current]), button):hover { background: var(--dusk); }
+@media (max-width: 43rem) {
+  #site-header { font-size: 1rem; padding: .375rem .75rem; }
+  #site-header .brand { margin-left: 0; padding: 0 .5rem; }
+  #site-header nav { order: 3; width: 100%; }
+  #site-header nav a { flex: 1; justify-content: center; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.5rem; padding: .5rem 1.75rem;
+  border: 0; border-radius: 1.75rem;
+  background: var(--moon); color: var(--night);
+  font: 700 1.25rem/1.2 var(--display);
+  text-decoration: none;
+  box-shadow: 0 .3rem 0 #cdaa62;
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 .37rem 0 #cdaa62; }
+.btn:active { transform: translateY(.25rem); box-shadow: 0 .05rem 0 #cdaa62; }
+.btn-quiet { background: var(--dusk); color: var(--cloud); box-shadow: 0 .3rem 0 var(--night-deep); }
+.btn-quiet:hover { box-shadow: 0 .37rem 0 var(--night-deep); }
+.btn-quiet:active { box-shadow: 0 .05rem 0 var(--night-deep); }
+.btn:focus-visible { box-shadow: 0 0 0 9px var(--night); }
+.btn[disabled] { opacity: .5; cursor: default; }
+
+/* ---------- Hailey's pink digital watch: <span class="watch"><span class="watch-time">20:17</span></span> ---------- */
+.watch {
+  position: relative;
+  display: inline-grid; place-items: center;
+  width: 5.5rem; height: 3.75rem; padding: .4rem;
+  border: 0; border-radius: 1.1rem;
+  background: var(--watch);
+  box-shadow: inset 0 -.25rem 0 rgb(43 42 99 / .16), 0 .35rem .9rem rgb(31 30 77 / .45);
+}
+.watch::after {               /* the little button on its side */
+  content: ""; position: absolute; right: -.3rem; top: 32%;
+  width: .4rem; height: 36%; border-radius: 0 .3rem .3rem 0; background: var(--watch);
+}
+.watch-time {
+  display: grid; place-items: center;
+  width: 100%; height: 100%; border-radius: .75rem;
+  background: #fff; color: var(--night);
+  font: 700 1.5rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
